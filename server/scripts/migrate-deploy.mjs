@@ -70,6 +70,12 @@ async function alreadyOnDatabase(filename) {
     return hasColumn("offer_letters", "emailedAt");
   }
   if (filename === "005_service_quotes.sql") return hasTable("service_quotes");
+  if (filename === "005_program_durations.sql") {
+    return (
+      (await hasColumn("programs", "durations")) &&
+      (await hasColumn("internship_applications", "selectedDuration"))
+    );
+  }
   return false;
 }
 
