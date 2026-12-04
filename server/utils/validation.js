@@ -255,5 +255,52 @@ export function validateProgram(data) {
     errors.duration = "Duration must not exceed 50 characters";
   }
 
+  if (data.logo?.trim()) {
+    const logo = data.logo.trim();
+    if (!logo.startsWith("data:image/")) {
+      errors.logo = "Logo must be an image file";
+    } else if (logo.length > 400000) {
+      errors.logo = "Logo is too large. Use a 128 × 128 px image";
+    }
+  }
+
+  return errors;
+}
+
+const ANNOUNCEMENT_LINK_REGEX = /^(\/|https?:\/\/)\S+$/;
+
+export function validateAnnouncement(data) {
+  const errors = {};
+  const { text, link, startsAt, endsAt } = data;
+
+  if (!text?.trim()) {
+    errors.text = "Announcement text is required";
+  } else if (text.trim().length > 180) {
+    errors.text = "Announcement must not exceed 180 characters";
+  }
+
+  if (link?.trim() && !ANNOUNCEMENT_LINK_REGEX.test(link.trim())) {
+    errors.link = "Link must start with / or http";
+  }
+
+  const start = startsAt ? new Date(startsAt) : null;
+  const end = endsAt ? new Date(endsAt) : null;
+
+  if (startsAt && Number.isNaN(start?.getTime())) {
+    errors.startsAt = "Enter a valid start date";
+  }
+
+  if (endsAt && Number.isNaN(end?.getTime())) {
+    errors.endsAt = "Enter a valid end date";
+  }
+
+  if (start && end && !Number.isNaN(start.getTime()) && !Number.isNaN(end.getTime())) {
+    const startDay = String(startsAt).slice(0, 10);
+    const endDay = String(endsAt).slice(0, 10);
+    if (endDay < startDay) {
+      errors.endsAt = "End date must be on or after the start date";
+    }
+  }
+
   return errors;
 }

@@ -54,7 +54,8 @@ function Footer() {
             </p>
             <p className="text-muted text-sm mt-4 leading-relaxed max-w-xs">
               Empowering students through AI innovation, internships, and
-              industry-focused learning experiences. MSME · NCS · ISO certified.
+              industry-focused learning experiences. MSME · NCS · ISO · AICTE ·
+              Startup India.
             </p>
           </div>
 

@@ -16,13 +16,24 @@ import {
 } from "../controllers/batchController.js";
 import adminAuth from "../middleware/adminAuth.js";
 import { validateBody } from "../middleware/validate.js";
-import { validateBatch, validateProgram } from "../utils/validation.js";
+import { validateAnnouncement, validateBatch, validateProgram } from "../utils/validation.js";
+import {
+  createAnnouncement,
+  deleteAnnouncement,
+  getAllAnnouncements,
+  updateAnnouncement,
+} from "../controllers/announcementController.js";
 
 const router = express.Router();
 
 router.post("/login", loginAdmin);
 router.get("/verify", adminAuth, verifyAdmin);
 router.get("/stats", adminAuth, getStats);
+
+router.get("/announcements", adminAuth, getAllAnnouncements);
+router.post("/announcements", adminAuth, validateBody(validateAnnouncement), createAnnouncement);
+router.put("/announcements/:id", adminAuth, validateBody(validateAnnouncement), updateAnnouncement);
+router.delete("/announcements/:id", adminAuth, deleteAnnouncement);
 
 router.get("/programs", adminAuth, getAllPrograms);
 router.post("/programs", adminAuth, validateBody(validateProgram), createProgram);

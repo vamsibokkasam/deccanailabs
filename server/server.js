@@ -10,6 +10,7 @@ import quoteRoutes from "./routes/quoteRoutes.js";
 import applicationRoutes from "./routes/applicationRoutes.js";
 import programRoutes from "./routes/programRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
+import announcementRoutes from "./routes/announcementRoutes.js";
 import certificateRoutes from "./routes/certificateRoutes.js";
 import sitemapRoutes from "./routes/sitemapRoutes.js";
 import errorHandler from "./middleware/errorHandler.js";
@@ -46,6 +47,7 @@ app.use("/api/contacts", ensureDb, contactRoutes);
 app.use("/api/quotes", ensureDb, quoteRoutes);
 app.use("/api/applications", ensureDb, applicationRoutes);
 app.use("/api/programs", ensureDb, programRoutes);
+app.use("/api/announcements", ensureDb, announcementRoutes);
 app.use("/api/admin", ensureDb, adminRoutes);
 app.use("/api/certificates", ensureDb, certificateRoutes);
 

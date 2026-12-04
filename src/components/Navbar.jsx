@@ -76,7 +76,7 @@ function Navbar() {
   }, [servicesOpen]);
 
   return (
-    <nav className="sticky top-0 z-50 bg-nav border-b border-border">
+    <nav className="bg-nav border-b border-border">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex justify-between items-center h-20">
           <Link to="/" className="inline-flex items-center shrink-0">

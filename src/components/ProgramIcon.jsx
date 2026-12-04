@@ -12,7 +12,18 @@ function getIconConfig(title = "") {
   return config || { slug: "codeberg", color: "06B6D4" };
 }
 
-function ProgramIcon({ title, className = "w-10 h-10" }) {
+function ProgramIcon({ title, logo, className = "w-10 h-10" }) {
+  if (logo) {
+    return (
+      <img
+        src={logo}
+        alt=""
+        className={`${className} object-contain`}
+        loading="lazy"
+      />
+    );
+  }
+
   const { slug, color } = getIconConfig(title);
 
   return (

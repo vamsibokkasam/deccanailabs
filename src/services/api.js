@@ -148,6 +148,39 @@ export function getPrograms() {
   return request("/programs");
 }
 
+export function getAnnouncements() {
+  return request("/announcements");
+}
+
+export function getAdminAnnouncements(adminKey) {
+  return request("/admin/announcements", {
+    headers: adminHeaders(adminKey),
+  });
+}
+
+export function createAnnouncement(data, adminKey) {
+  return request("/admin/announcements", {
+    method: "POST",
+    headers: adminHeaders(adminKey),
+    body: JSON.stringify(data),
+  });
+}
+
+export function updateAnnouncement(id, data, adminKey) {
+  return request(`/admin/announcements/${id}`, {
+    method: "PUT",
+    headers: adminHeaders(adminKey),
+    body: JSON.stringify(data),
+  });
+}
+
+export function deleteAnnouncement(id, adminKey) {
+  return request(`/admin/announcements/${id}`, {
+    method: "DELETE",
+    headers: adminHeaders(adminKey),
+  });
+}
+
 export function verifyAdmin(adminKey) {
   return request("/admin/verify", {
     headers: adminHeaders(adminKey),

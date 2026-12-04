@@ -10,6 +10,7 @@ import {
   LogOut,
   Mail,
   Menu,
+  Megaphone,
   MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
@@ -31,6 +32,7 @@ const navItems = [
   { id: "certificates", label: "Certificates", icon: Award, countKey: "certificates" },
   { id: "offerLetters", label: "Offer Letters", icon: FileText },
   { id: "programs", label: "Programs", icon: BookOpen, countKey: "programs" },
+  { id: "announcements", label: "Banner", icon: Megaphone },
 ];
 
 const pageTitles = {
@@ -42,6 +44,7 @@ const pageTitles = {
   certificates: "Certificates",
   offerLetters: "Offer Letters",
   programs: "Program Management",
+  announcements: "Website Banner",
 };
 
 function SidebarTooltip({ label, show, badge, children }) {

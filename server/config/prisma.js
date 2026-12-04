@@ -9,6 +9,14 @@ function withStableParams(url) {
   if (!url) return url;
 
   const parsed = new URL(url);
+  const supabasePooler = parsed.hostname.includes("pooler.supabase.com");
+
+  // Session mode (port 5432) holds a database connection per client.
+  // The API should use the transaction pooler so a few requests cannot fill it.
+  if (supabasePooler && parsed.port === "5432") {
+    parsed.port = "6543";
+  }
+
   if (!parsed.searchParams.has("sslmode")) {
     parsed.searchParams.set("sslmode", "require");
   }
@@ -16,10 +24,14 @@ function withStableParams(url) {
     parsed.searchParams.set("connect_timeout", "30");
   }
   if (!parsed.searchParams.has("pool_timeout")) {
-    parsed.searchParams.set("pool_timeout", "15");
+    parsed.searchParams.set("pool_timeout", "20");
+  }
+  if (supabasePooler && !parsed.searchParams.has("pgbouncer")) {
+    parsed.searchParams.set("pgbouncer", "true");
   }
   if (!parsed.searchParams.has("connection_limit")) {
-    parsed.searchParams.set("connection_limit", "5");
+    // One long-running server needs a few connections for parallel admin queries.
+    parsed.searchParams.set("connection_limit", supabasePooler ? "10" : "5");
   }
 
   return parsed.toString();

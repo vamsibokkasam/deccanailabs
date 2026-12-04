@@ -33,9 +33,11 @@ import FormField from "../components/FormField";
 import BatchesSection from "../components/admin/BatchesSection";
 import CertificatesSection from "../components/admin/CertificatesSection";
 import OfferLettersSection from "../components/admin/OfferLettersSection";
+import AnnouncementsSection from "../components/admin/AnnouncementsSection";
 import AdminLogin from "../components/admin/AdminLogin";
 import AdminShell from "../layouts/AdminShell";
 import { inputClass } from "../utils/themeClasses";
+import { PROGRAM_LOGO_SIZE, resizeProgramLogo } from "../utils/programLogo";
 import {
   completeApplication,
   createProgram,
@@ -497,8 +499,53 @@ const emptyProgramForm = {
   description: "",
   durations: ["45 Days"],
   durationDraft: "",
+  logo: "",
   isActive: true,
 };
+
+function ProgramLogoField({ logo, onChange, disabled = false }) {
+  const handleFile = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      const nextLogo = await resizeProgramLogo(file);
+      onChange(nextLogo);
+    } catch (error) {
+      window.alert(error.message || "Could not use that logo");
+    }
+  };
+
+  return (
+    <div className="flex items-center gap-4">
+      <div className="w-16 h-16 rounded-2xl border border-border bg-surface flex items-center justify-center overflow-hidden shrink-0">
+        {logo ? (
+          <img src={logo} alt="" className="w-10 h-10 object-contain" />
+        ) : (
+          <span className="text-[10px] text-subtle text-center px-1">128×128</span>
+        )}
+      </div>
+      <div className="space-y-2">
+        <p className="text-sm text-muted">
+          Square logo, {PROGRAM_LOGO_SIZE} × {PROGRAM_LOGO_SIZE} px. PNG with a transparent background looks best.
+        </p>
+        {!disabled && (
+          <div className="flex flex-wrap gap-2">
+            <label className="theme-btn-outline px-3 py-1.5 text-sm cursor-pointer">
+              {logo ? "Change logo" : "Upload logo"}
+              <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={handleFile} />
+            </label>
+            {logo ? (
+              <button type="button" onClick={() => onChange("")} className="text-sm text-muted hover:text-red-400">
+                Remove
+              </button>
+            ) : null}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function normalizeProgramDurations(program) {
   if (Array.isArray(program?.durations) && program.durations.length) {
@@ -2524,6 +2571,7 @@ function AdminPage() {
       description: program.description,
       durations: normalizeProgramDurations(program),
       durationDraft: "",
+      logo: program.logo || "",
       isActive: program.isActive,
     });
     setFieldErrors({});
@@ -2584,6 +2632,7 @@ function AdminPage() {
       title: programForm.title,
       description: programForm.description,
       durations: programForm.durations || [],
+      logo: programForm.logo || "",
       isActive: programForm.isActive,
     };
 
@@ -2964,6 +3013,10 @@ function AdminPage() {
       return <OfferLettersSection adminKey={adminKey} reloadKey={dataVersion} />;
     }
 
+    if (activeTab === "announcements") {
+      return <AnnouncementsSection adminKey={adminKey} />;
+    }
+
     if (activeTab === "programs") {
       return (
       <div className="space-y-8">
@@ -2985,6 +3038,19 @@ function AdminPage() {
                     className={inputClass(fieldErrors.title)}
                   />
                 </FormField>
+
+                <div className="md:col-span-2">
+                  <FormField label="Program logo" error={fieldErrors.logo}>
+                    <ProgramLogoField
+                      logo={editingProgram ? "" : programForm.logo}
+                      disabled={!!editingProgram}
+                      onChange={(logo) => {
+                        setProgramForm({ ...programForm, logo });
+                        if (fieldErrors.logo) setFieldErrors({ ...fieldErrors, logo: "" });
+                      }}
+                    />
+                  </FormField>
+                </div>
 
                 <div className="md:col-span-2">
                   <FormField label="Internship Durations" error={fieldErrors.durations}>
@@ -3055,6 +3121,9 @@ function AdminPage() {
                     <div className="flex flex-wrap justify-between items-start gap-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
+                          {program.logo ? (
+                            <img src={program.logo} alt="" className="w-9 h-9 object-contain" />
+                          ) : null}
                           <h3 className="text-lg font-medium text-fg">{program.title}</h3>
                           {!program.isActive && (
                             <span className="text-xs px-2 py-1 rounded-full bg-red-500/20 text-red-400 border border-red-500/30">
@@ -3148,18 +3217,31 @@ function AdminPage() {
       </AdminShell>
 
       {editingProgram && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center modal-overlay px-4">
-            <div className="w-full max-w-lg bg-surface border border-border rounded-2xl p-8 relative">
-              <button
-                onClick={closeProgramModal}
-                className="absolute top-4 right-4 text-muted hover:text-fg"
-              >
-                <X size={24} />
-              </button>
+          <div className="fixed inset-0 z-[80] modal-overlay overflow-y-auto">
+            <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div className="w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-hidden flex flex-col bg-surface border border-border rounded-2xl shadow-2xl">
+              <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-border shrink-0">
+                <h3 className="text-xl font-medium text-fg">Edit Program</h3>
+                <button
+                  type="button"
+                  onClick={closeProgramModal}
+                  className="p-2 rounded-lg text-muted hover:text-fg hover:bg-card"
+                  aria-label="Close"
+                >
+                  <X size={20} />
+                </button>
+              </div>
 
-              <h3 className="text-2xl font-medium text-fg mb-6">Edit Program</h3>
-
-              <form onSubmit={handleProgramSubmit} noValidate className="space-y-4">
+              <form onSubmit={handleProgramSubmit} noValidate className="space-y-4 min-h-0 flex-1 overflow-y-auto px-6 py-5">
+                <FormField label="Program logo" error={fieldErrors.logo}>
+                  <ProgramLogoField
+                    logo={programForm.logo}
+                    onChange={(logo) => {
+                      setProgramForm({ ...programForm, logo });
+                      if (fieldErrors.logo) setFieldErrors({ ...fieldErrors, logo: "" });
+                    }}
+                  />
+                </FormField>
                 <FormField error={fieldErrors.title}>
                   <input
                     type="text"
@@ -3221,6 +3303,7 @@ function AdminPage() {
                   {savingProgram ? "Saving..." : "Save Changes"}
                 </button>
               </form>
+            </div>
             </div>
         </div>
       )}

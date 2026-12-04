@@ -3,7 +3,7 @@ import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { useInView } from "../../hooks/useInView";
 import { QUOTE_SECTION_ID, scrollToQuote } from "./ServiceQuoteForm";
 
-const DEFAULT_CHIPS = ["Free consultation", "Fast delivery", "MSME certified"];
+const DEFAULT_CHIPS = ["Free consultation", "Fast delivery", "AICTE · Startup India"];
 
 function ServiceHero({
   className = "",

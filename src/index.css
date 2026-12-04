@@ -413,6 +413,148 @@ h6 {
   }
 }
 
+.announcement-bar {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 2.15rem;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(201, 168, 106, 0.14), transparent 14rem),
+    linear-gradient(180deg, #24344c 0%, #1a273b 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(201, 168, 106, 0.28);
+  color: #f3efe6;
+}
+
+.announcement-label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  padding: 0 0.9rem 0 0.85rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e8d7b0;
+  background: rgba(12, 18, 30, 0.28);
+  border-right: 1px solid rgba(201, 168, 106, 0.28);
+}
+
+.announcement-label svg {
+  color: #e8d7b0;
+}
+
+.announcement-viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.75rem, #000 calc(100% - 1.75rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 1.75rem, #000 calc(100% - 1.75rem), transparent);
+}
+
+.announcement-marquee {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  width: max-content;
+  height: 100%;
+  animation: announcement-scroll linear infinite;
+  will-change: transform;
+}
+
+.announcement-bar:hover .announcement-marquee {
+  animation-play-state: paused;
+}
+
+.announcement-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: #f7f3ea;
+}
+
+a.announcement-item:hover {
+  color: #fff8e8;
+}
+
+a.announcement-item:hover .announcement-text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.announcement-mark {
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: 1px;
+  background: #c9a86a;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.announcement-text {
+  white-space: nowrap;
+}
+
+.announcement-arrow {
+  color: #c9a86a;
+  flex-shrink: 0;
+}
+
+@keyframes announcement-scroll {
+  from {
+    transform: translateX(100vw);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (max-width: 640px) {
+  .announcement-bar {
+    height: 2rem;
+  }
+
+  .announcement-label {
+    padding-inline: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .announcement-label span {
+    display: none;
+  }
+
+  .announcement-item {
+    font-size: 0.74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-bar {
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .announcement-marquee {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    transform: none;
+  }
+}
+
 @keyframes reviews-scroll {
   from {
     transform: translateX(0);
@@ -565,11 +707,11 @@ h6 {
 
 .cert-recognition-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem 1.75rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
   align-items: start;
   justify-items: center;
-  max-width: 54rem;
+  max-width: 62rem;
   margin-inline: auto;
 }
 
@@ -688,6 +830,12 @@ h6 {
 @media (min-width: 721px) and (max-width: 900px) {
   .cert-recognition-badge {
     height: 7.25rem;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1023px) {
+  .cert-recognition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1325,11 +1473,31 @@ h6 {
     box-shadow 0.3s ease;
 }
 
+.internship-icon-logo {
+  width: 4.25rem;
+  height: 4.25rem;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.internship-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .group:hover .internship-icon {
   border-color: color-mix(in oklab, var(--theme-accent) 50%, transparent);
   background: color-mix(in oklab, var(--theme-accent) 12%, transparent);
   transform: translateY(-2px) scale(1.04);
   box-shadow: 0 10px 26px color-mix(in oklab, var(--theme-accent) 20%, transparent);
+}
+
+.group:hover .internship-icon-logo {
+  background: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
