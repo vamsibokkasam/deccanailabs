@@ -13,9 +13,10 @@ const legalLinks = [
 
 const quickLinks = [
   { to: "/", label: "Home" },
+  { to: "/internships", label: "Internships" },
+  { to: "/services", label: "Services" },
   { to: "/about", label: "About" },
   { to: "/programs", label: "Strategy" },
-  { to: "/internships", label: "Internships" },
   { to: "/contact", label: "Contact" },
 ];
 

@@ -60,9 +60,9 @@ const COMPANY_FACTS = [
       "Yes. DECCAN AI LABS Private Limited is MSME, NCS, ISO, and AICTE certified, and Startup India recognised.",
   },
   {
-    keywords: ["instagram", "linkedin", "social"],
+    keywords: ["instagram", "linkedin", "threads", "twitter", "facebook", "social", "x.com"],
     answer:
-      "Follow us on Instagram @deccanailabs and LinkedIn at linkedin.com/in/deccanailabs.",
+      "Follow us on Instagram @deccanailabs, Threads @deccanailabs, X @DECCANAILABSPVT, Facebook, and LinkedIn at linkedin.com/in/deccanailabs.",
   },
   {
     keywords: ["decco", "mascot", "robot", "assistant", "who are you"],

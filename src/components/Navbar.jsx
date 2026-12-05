@@ -12,12 +12,13 @@ import {
 import { BrandLockup } from "./Logo";
 import { services } from "../data/services";
 
-const primaryNavItems = [{ to: "/", label: "Home", end: true }];
+const primaryNavItems = [
+  { to: "/", label: "Home", end: true },
+  { to: "/internships", label: "Internships" },
+];
 
 const secondaryNavItems = [
   { to: "/about", label: "About" },
-  { to: "/programs", label: "Strategy" },
-  { to: "/internships", label: "Internships" },
   { to: "/contact", label: "Contact" },
 ];
 

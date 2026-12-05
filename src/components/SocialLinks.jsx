@@ -37,6 +37,30 @@ function WhatsAppIcon(props) {
   );
 }
 
+function ThreadsIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z" />
+    </Icon>
+  );
+}
+
+function XIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.227-8.26L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </Icon>
+  );
+}
+
+function FacebookIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
+    </Icon>
+  );
+}
+
 const socialLinks = [
   {
     name: "Instagram",
@@ -44,6 +68,28 @@ const socialLinks = [
     Icon: InstagramIcon,
     hoverBg: "hover:bg-[#E4405F]/15 hover:border-[#E4405F]/50",
     iconClass: "text-[#E4405F]",
+  },
+  {
+    name: "Threads",
+    href: "https://www.threads.com/@deccanailabs",
+    Icon: ThreadsIcon,
+    hoverBg: "hover:bg-fg/10 hover:border-fg/40",
+    iconClass: "text-fg",
+  },
+  {
+    name: "X",
+    title: "X (Twitter)",
+    href: "https://x.com/DECCANAILABSPVT",
+    Icon: XIcon,
+    hoverBg: "hover:bg-fg/10 hover:border-fg/40",
+    iconClass: "text-fg",
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61595371225051",
+    Icon: FacebookIcon,
+    hoverBg: "hover:bg-[#1877F2]/15 hover:border-[#1877F2]/50",
+    iconClass: "text-[#1877F2]",
   },
   {
     name: "LinkedIn",
@@ -64,15 +110,15 @@ const socialLinks = [
 export function SocialIconRow({ variant = "cards" }) {
   if (variant === "inline") {
     return (
-      <div className="flex items-center gap-3">
-        {socialLinks.map(({ name, href, Icon, iconClass }) => (
+      <div className="flex flex-wrap items-center gap-3">
+        {socialLinks.map(({ name, title, href, Icon, iconClass }) => (
           <a
             key={name}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={name}
-            title={name}
+            aria-label={title || name}
+            title={title || name}
             className={`w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-border hover:border-accent transition ${iconClass}`}
           >
             <Icon size={20} />
@@ -83,15 +129,15 @@ export function SocialIconRow({ variant = "cards" }) {
   }
 
   return (
-    <div className="grid grid-cols-3 gap-3">
-      {socialLinks.map(({ name, href, Icon, hoverBg, iconClass }) => (
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      {socialLinks.map(({ name, title, href, Icon, hoverBg, iconClass }) => (
         <a
           key={name}
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={name}
-          title={name}
+          aria-label={title || name}
+          title={title || name}
           className={`group flex flex-col items-center gap-2.5 p-4 rounded-2xl bg-surface/60 border border-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${hoverBg}`}
         >
           <span
