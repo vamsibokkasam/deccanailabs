@@ -69,7 +69,22 @@ async function alreadyOnDatabase(filename) {
   if (filename === "004_offer_letter_emailed_at.sql") {
     return hasColumn("offer_letters", "emailedAt");
   }
-  if (filename === "005_program_durations.sql") {
+  if (filename === "005_service_quotes.sql") return hasTable("service_quotes");
+  if (filename === "009_program_logo.sql") return hasColumn("programs", "logo");
+  if (filename === "007_announcements.sql") return hasTable("announcements");
+  if (filename === "008_clear_default_announcements.sql") {
+    const rows = await prisma.$queryRaw`
+      SELECT COUNT(*)::int AS "count"
+      FROM "announcements"
+      WHERE "id" IN (
+        'announcement-internships-open',
+        'announcement-certifications',
+        'announcement-certificate'
+      )
+    `;
+    return Number(rows[0]?.count || 0) === 0;
+  }
+  if (filename === "006_program_durations.sql") {
     return (
       (await hasColumn("programs", "durations")) &&
       (await hasColumn("internship_applications", "selectedDuration"))

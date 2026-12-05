@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import AnnouncementBar from "../components/AnnouncementBar";
 import Footer from "../components/Footer";
 import Faq from "../components/Faq";
 import Contact from "../components/Contact";
@@ -15,7 +16,10 @@ function MainLayout() {
 
   return (
     <div className="min-h-screen bg-bg text-fg">
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <Navbar />
+        <AnnouncementBar />
+      </div>
       <Outlet />
       {showFaq ? <Faq /> : null}
       {showContact ? <Contact /> : null}

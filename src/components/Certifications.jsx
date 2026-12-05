@@ -17,9 +17,13 @@ function Certifications() {
           <p className="mt-6 text-muted text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             DECCAN AI LABS is proudly{" "}
             <span className="text-accent font-semibold">MSME</span>,{" "}
-            <span className="text-accent font-semibold">NCS</span>, and{" "}
-            <span className="text-accent font-semibold">ISO</span> certified —
-            reinforcing our commitment to quality education and trusted training.
+            <span className="text-accent font-semibold">NCS</span>,{" "}
+            <span className="text-accent font-semibold">ISO</span>, and{" "}
+            <span className="text-accent font-semibold">AICTE</span> certified,
+            and{" "}
+            <span className="text-accent font-semibold">Startup India</span>{" "}
+            recognised — reinforcing our commitment to quality education and
+            trusted training.
           </p>
         </Reveal>
 

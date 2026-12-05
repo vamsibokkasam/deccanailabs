@@ -41,6 +41,7 @@ model Program {
   description String
   duration    String   @default("45 Days")
   durations   String[] @default(["45 Days"])
+  logo        String?  @db.Text
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @default(now()) @updatedAt
@@ -153,6 +154,39 @@ model Contact {
   updatedAt   DateTime @default(now()) @updatedAt
 
   @@map("contacts")
+}
+
+model ServiceQuote {
+  id             String   @id @default(uuid())
+  name           String
+  email          String
+  phone          String
+  businessName   String   @default("")
+  serviceType    String
+  projectDetails String
+  budget         String   @default("")
+  timeline       String   @default("")
+  sourcePage     String   @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @default(now()) @updatedAt
+
+  @@index([createdAt])
+  @@index([email])
+  @@map("service_quotes")
+}
+
+model Announcement {
+  id        String    @id @default(uuid())
+  text      String
+  link      String    @default("")
+  isActive  Boolean   @default(true)
+  startsAt  DateTime?
+  endsAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now()) @updatedAt
+
+  @@index([isActive, startsAt, endsAt])
+  @@map("announcements")
 }
 
 model SequenceCounter {

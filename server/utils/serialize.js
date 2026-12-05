@@ -40,6 +40,7 @@ export function serializeProgram(row) {
     description: row.description,
     duration: row.duration || durations.join(" / "),
     durations,
+    logo: row.logo || "",
     isActive: row.isActive,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
@@ -150,6 +151,40 @@ export function serializeContact(row) {
     whatsapp: row.whatsapp,
     internship: row.internship,
     message: row.message,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+  };
+}
+
+export function serializeAnnouncement(row) {
+  if (!row) return row;
+
+  return {
+    _id: row.id,
+    text: row.text,
+    link: row.link || "",
+    isActive: row.isActive,
+    startsAt: row.startsAt,
+    endsAt: row.endsAt,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+  };
+}
+
+export function serializeServiceQuote(row) {
+  if (!row) return row;
+
+  return {
+    _id: row.id,
+    name: row.name,
+    email: row.email,
+    phone: row.phone,
+    businessName: row.businessName,
+    serviceType: row.serviceType,
+    projectDetails: row.projectDetails,
+    budget: row.budget,
+    timeline: row.timeline,
+    sourcePage: row.sourcePage,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   };

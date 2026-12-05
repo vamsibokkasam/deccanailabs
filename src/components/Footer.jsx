@@ -13,9 +13,10 @@ const legalLinks = [
 
 const quickLinks = [
   { to: "/", label: "Home" },
+  { to: "/internships", label: "Internships" },
+  { to: "/services", label: "Services" },
   { to: "/about", label: "About" },
   { to: "/programs", label: "Strategy" },
-  { to: "/internships", label: "Internships" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -47,14 +48,15 @@ function Footer() {
 
           <div className="sm:col-span-2 lg:col-span-1">
             <Link to="/" className="inline-block">
-              <BrandText className="text-xl" showLegal={false} />
+              <BrandText className="text-xl" />
             </Link>
             <p className="text-accent text-sm font-medium mt-3 tracking-wide">
               Innovate • Learn • Transform
             </p>
             <p className="text-muted text-sm mt-4 leading-relaxed max-w-xs">
               Empowering students through AI innovation, internships, and
-              industry-focused learning experiences. MSME · NCS · ISO certified.
+              industry-focused learning experiences. MSME · NCS · ISO · AICTE ·
+              Startup India.
             </p>
           </div>
 

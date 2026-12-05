@@ -95,6 +95,19 @@ export function submitContact(formData) {
   });
 }
 
+export function submitServiceQuote(formData) {
+  return request("/quotes", {
+    method: "POST",
+    body: JSON.stringify(formData),
+  });
+}
+
+export function getServiceQuotes(adminKey) {
+  return request("/quotes", {
+    headers: adminHeaders(adminKey),
+  });
+}
+
 export async function submitApplication(formData) {
   const response = await fetchWithTimeout(`${API_URL}/applications`, {
     method: "POST",
@@ -133,6 +146,39 @@ export async function submitApplicationWithPayment(payload) {
 
 export function getPrograms() {
   return request("/programs");
+}
+
+export function getAnnouncements() {
+  return request("/announcements");
+}
+
+export function getAdminAnnouncements(adminKey) {
+  return request("/admin/announcements", {
+    headers: adminHeaders(adminKey),
+  });
+}
+
+export function createAnnouncement(data, adminKey) {
+  return request("/admin/announcements", {
+    method: "POST",
+    headers: adminHeaders(adminKey),
+    body: JSON.stringify(data),
+  });
+}
+
+export function updateAnnouncement(id, data, adminKey) {
+  return request(`/admin/announcements/${id}`, {
+    method: "PUT",
+    headers: adminHeaders(adminKey),
+    body: JSON.stringify(data),
+  });
+}
+
+export function deleteAnnouncement(id, adminKey) {
+  return request(`/admin/announcements/${id}`, {
+    method: "DELETE",
+    headers: adminHeaders(adminKey),
+  });
 }
 
 export function verifyAdmin(adminKey) {

@@ -140,8 +140,12 @@ function InternshipPrograms() {
               <div className="internship-card-glow" aria-hidden="true" />
 
               <div className="relative flex flex-col flex-1">
-                <div className="internship-icon mb-5">
-                  <ProgramIcon title={program.title} className="w-8 h-8" />
+                <div className={`internship-icon mb-5${program.logo ? " internship-icon-logo" : ""}`}>
+                  <ProgramIcon
+                    title={program.title}
+                    logo={program.logo}
+                    className={program.logo ? "internship-logo" : "w-8 h-8"}
+                  />
                 </div>
 
                 <h3 className="card-heading-hover text-xl md:text-2xl font-semibold text-fg mb-3 transition-colors duration-300">
@@ -189,6 +193,7 @@ function InternshipPrograms() {
               <div className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center shrink-0">
                 <ProgramIcon
                   title={selectedProgram.title}
+                  logo={selectedProgram.logo}
                   className="w-7 h-7"
                 />
               </div>

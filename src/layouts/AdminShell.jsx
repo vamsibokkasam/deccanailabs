@@ -10,6 +10,8 @@ import {
   LogOut,
   Mail,
   Menu,
+  Megaphone,
+  MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
   RefreshCw,
@@ -25,20 +27,24 @@ const navItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "applications", label: "Applications", icon: UserCheck, countKey: "applications" },
   { id: "contacts", label: "Contacts", icon: Mail, countKey: "contacts" },
+  { id: "quotes", label: "Website Quotes", icon: MessageSquare, countKey: "quotes" },
   { id: "batches", label: "Batches", icon: Layers },
   { id: "certificates", label: "Certificates", icon: Award, countKey: "certificates" },
   { id: "offerLetters", label: "Offer Letters", icon: FileText },
   { id: "programs", label: "Programs", icon: BookOpen, countKey: "programs" },
+  { id: "announcements", label: "Banner", icon: Megaphone },
 ];
 
 const pageTitles = {
   dashboard: "Dashboard Overview",
   applications: "Internship Applications",
   contacts: "Contact Messages",
+  quotes: "Website Quotes",
   batches: "Batch Management",
   certificates: "Certificates",
   offerLetters: "Offer Letters",
   programs: "Program Management",
+  announcements: "Website Banner",
 };
 
 function SidebarTooltip({ label, show, badge, children }) {

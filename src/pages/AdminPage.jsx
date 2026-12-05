@@ -18,6 +18,7 @@ import {
   Layers,
   Loader2,
   Mail,
+  MessageSquare,
   Pencil,
   FileText,
   Plus,
@@ -32,9 +33,11 @@ import FormField from "../components/FormField";
 import BatchesSection from "../components/admin/BatchesSection";
 import CertificatesSection from "../components/admin/CertificatesSection";
 import OfferLettersSection from "../components/admin/OfferLettersSection";
+import AnnouncementsSection from "../components/admin/AnnouncementsSection";
 import AdminLogin from "../components/admin/AdminLogin";
 import AdminShell from "../layouts/AdminShell";
 import { inputClass } from "../utils/themeClasses";
+import { PROGRAM_LOGO_SIZE, resizeProgramLogo } from "../utils/programLogo";
 import {
   completeApplication,
   createProgram,
@@ -48,6 +51,7 @@ import {
   getAdminStats,
   getApplications,
   getContacts,
+  getServiceQuotes,
   openCertificatePdfBlob,
   updateApplicationStatus,
   updatePaymentStatus,
@@ -495,8 +499,53 @@ const emptyProgramForm = {
   description: "",
   durations: ["45 Days"],
   durationDraft: "",
+  logo: "",
   isActive: true,
 };
+
+function ProgramLogoField({ logo, onChange, disabled = false }) {
+  const handleFile = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      const nextLogo = await resizeProgramLogo(file);
+      onChange(nextLogo);
+    } catch (error) {
+      window.alert(error.message || "Could not use that logo");
+    }
+  };
+
+  return (
+    <div className="flex items-center gap-4">
+      <div className="w-16 h-16 rounded-2xl border border-border bg-surface flex items-center justify-center overflow-hidden shrink-0">
+        {logo ? (
+          <img src={logo} alt="" className="w-10 h-10 object-contain" />
+        ) : (
+          <span className="text-[10px] text-subtle text-center px-1">128×128</span>
+        )}
+      </div>
+      <div className="space-y-2">
+        <p className="text-sm text-muted">
+          Square logo, {PROGRAM_LOGO_SIZE} × {PROGRAM_LOGO_SIZE} px. PNG with a transparent background looks best.
+        </p>
+        {!disabled && (
+          <div className="flex flex-wrap gap-2">
+            <label className="theme-btn-outline px-3 py-1.5 text-sm cursor-pointer">
+              {logo ? "Change logo" : "Upload logo"}
+              <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={handleFile} />
+            </label>
+            {logo ? (
+              <button type="button" onClick={() => onChange("")} className="text-sm text-muted hover:text-red-400">
+                Remove
+              </button>
+            ) : null}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function normalizeProgramDurations(program) {
   if (Array.isArray(program?.durations) && program.durations.length) {
@@ -2024,6 +2073,129 @@ function StatusBreakdownChart({ statusCounts, totalApplications, onStatusClick }
   );
 }
 
+const QUOTE_SERVICE_LABELS = {
+  dynamic: "Dynamic website",
+  ecommerce: "Ecommerce website",
+  "website-design": "Website design",
+};
+
+function QuotesTable({ quotes }) {
+  const [expandedId, setExpandedId] = useState(null);
+
+  const copyText = async (value) => {
+    if (!value) return;
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      /* clipboard unavailable */
+    }
+  };
+
+  return (
+    <div className="theme-card overflow-hidden">
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[900px] text-sm">
+          <thead>
+            <tr className="border-b border-border bg-surface/60">
+              <th className="w-10 px-3 py-3" aria-label="Expand row" />
+              <th className="text-left px-4 py-3 text-subtle text-xs font-medium uppercase tracking-wider">
+                Name
+              </th>
+              <th className="text-left px-4 py-3 text-subtle text-xs font-medium uppercase tracking-wider">
+                Contact
+              </th>
+              <th className="text-left px-4 py-3 text-subtle text-xs font-medium uppercase tracking-wider">
+                Service
+              </th>
+              <th className="text-left px-4 py-3 text-subtle text-xs font-medium uppercase tracking-wider">
+                Project
+              </th>
+              <th className="text-left px-4 py-3 text-subtle text-xs font-medium uppercase tracking-wider">
+                Date
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {quotes.map((quote) => {
+              const isExpanded = expandedId === quote._id;
+              return (
+                <Fragment key={quote._id}>
+                  <tr
+                    className={`border-b border-border transition-colors hover:bg-surface/40 ${
+                      isExpanded ? "bg-surface/30" : ""
+                    }`}
+                  >
+                    <td className="px-3 py-3">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedId((current) => (current === quote._id ? null : quote._id))
+                        }
+                        className="p-1.5 rounded-lg text-muted hover:text-accent hover:bg-surface border border-transparent hover:border-border transition"
+                        aria-expanded={isExpanded}
+                        aria-label={isExpanded ? "Collapse row" : "Expand row"}
+                      >
+                        {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                      </button>
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="font-medium text-fg">{quote.name}</p>
+                      {quote.businessName ? (
+                        <p className="text-xs text-muted mt-0.5">{quote.businessName}</p>
+                      ) : null}
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="text-fg">{quote.email}</p>
+                      <p className="text-xs text-muted mt-0.5">{quote.phone}</p>
+                    </td>
+                    <td className="px-4 py-3 text-fg">
+                      {QUOTE_SERVICE_LABELS[quote.serviceType] || quote.serviceType}
+                    </td>
+                    <td className="px-4 py-3 text-muted max-w-[18rem] truncate">
+                      {quote.projectDetails}
+                    </td>
+                    <td className="px-4 py-3 text-muted whitespace-nowrap">
+                      {new Date(quote.createdAt).toLocaleString()}
+                    </td>
+                  </tr>
+                  {isExpanded ? (
+                    <tr className="border-b border-border bg-surface/20">
+                      <td colSpan={6} className="px-6 py-4">
+                        <div className="grid sm:grid-cols-2 gap-4 text-sm">
+                          <p>
+                            <span className="text-subtle">Timeline: </span>
+                            <span className="text-fg">{quote.timeline || "—"}</span>
+                          </p>
+                          <p>
+                            <span className="text-subtle">Source: </span>
+                            <span className="text-fg">{quote.sourcePage || "—"}</span>
+                          </p>
+                          <p>
+                            <button
+                              type="button"
+                              className="text-accent hover:underline"
+                              onClick={() => copyText(`${quote.email} / ${quote.phone}`)}
+                            >
+                              Copy contact
+                            </button>
+                          </p>
+                        </div>
+                        <p className="mt-3 text-muted leading-relaxed whitespace-pre-wrap">
+                          {quote.projectDetails}
+                        </p>
+                      </td>
+                    </tr>
+                  ) : null}
+                </Fragment>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 function AdminPage() {
   const [adminKey, setAdminKey] = useState(
     () => sessionStorage.getItem(ADMIN_KEY_STORAGE) || ""
@@ -2032,6 +2204,7 @@ function AdminPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [activeTab, setActiveTab] = useState("dashboard");
   const [contacts, setContacts] = useState([]);
+  const [quotes, setQuotes] = useState([]);
   const [applications, setApplications] = useState([]);
   const [programs, setPrograms] = useState([]);
   const [stats, setStats] = useState(null);
@@ -2071,14 +2244,16 @@ function AdminPage() {
     setError("");
 
     try {
-      const [contactsRes, applicationsRes, programsRes, statsRes] =
+      const [contactsRes, quotesRes, applicationsRes, programsRes, statsRes] =
         await Promise.all([
           getContacts(key),
+          getServiceQuotes(key),
           getApplications(key),
           getAdminPrograms(key),
           getAdminStats(key),
         ]);
       setContacts(contactsRes.data);
+      setQuotes(quotesRes.data);
       setApplications(applicationsRes.data);
       setPrograms(programsRes.data);
       setStats(statsRes.data);
@@ -2146,6 +2321,7 @@ function AdminPage() {
     setLoginForm(emptyLoginForm);
     setAuthenticated(false);
     setContacts([]);
+    setQuotes([]);
     setApplications([]);
     setPrograms([]);
     setStats(null);
@@ -2395,6 +2571,7 @@ function AdminPage() {
       description: program.description,
       durations: normalizeProgramDurations(program),
       durationDraft: "",
+      logo: program.logo || "",
       isActive: program.isActive,
     });
     setFieldErrors({});
@@ -2455,6 +2632,7 @@ function AdminPage() {
       title: programForm.title,
       description: programForm.description,
       durations: programForm.durations || [],
+      logo: programForm.logo || "",
       isActive: programForm.isActive,
     };
 
@@ -2716,6 +2894,21 @@ function AdminPage() {
       );
     }
 
+    if (activeTab === "quotes") {
+      return (
+        <div className="space-y-6">
+          {quotes.length === 0 ? (
+            <div className="theme-card p-12 text-center">
+              <MessageSquare className="text-subtle mx-auto mb-4" size={40} />
+              <p className="text-muted">No website quote requests yet.</p>
+            </div>
+          ) : (
+            <QuotesTable quotes={quotes} />
+          )}
+        </div>
+      );
+    }
+
     if (activeTab === "applications") {
       const pendingCount = applications.filter(
         (app) => app.payment?.transactionId && app.payment?.status === "pending"
@@ -2820,6 +3013,10 @@ function AdminPage() {
       return <OfferLettersSection adminKey={adminKey} reloadKey={dataVersion} />;
     }
 
+    if (activeTab === "announcements") {
+      return <AnnouncementsSection adminKey={adminKey} />;
+    }
+
     if (activeTab === "programs") {
       return (
       <div className="space-y-8">
@@ -2841,6 +3038,19 @@ function AdminPage() {
                     className={inputClass(fieldErrors.title)}
                   />
                 </FormField>
+
+                <div className="md:col-span-2">
+                  <FormField label="Program logo" error={fieldErrors.logo}>
+                    <ProgramLogoField
+                      logo={editingProgram ? "" : programForm.logo}
+                      disabled={!!editingProgram}
+                      onChange={(logo) => {
+                        setProgramForm({ ...programForm, logo });
+                        if (fieldErrors.logo) setFieldErrors({ ...fieldErrors, logo: "" });
+                      }}
+                    />
+                  </FormField>
+                </div>
 
                 <div className="md:col-span-2">
                   <FormField label="Internship Durations" error={fieldErrors.durations}>
@@ -2911,6 +3121,9 @@ function AdminPage() {
                     <div className="flex flex-wrap justify-between items-start gap-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
+                          {program.logo ? (
+                            <img src={program.logo} alt="" className="w-9 h-9 object-contain" />
+                          ) : null}
                           <h3 className="text-lg font-medium text-fg">{program.title}</h3>
                           {!program.isActive && (
                             <span className="text-xs px-2 py-1 rounded-full bg-red-500/20 text-red-400 border border-red-500/30">
@@ -2980,6 +3193,7 @@ function AdminPage() {
         counts={{
           applications: applications.length,
           contacts: contacts.length,
+          quotes: quotes.length,
           programs: programs.length,
         }}
       >
@@ -3003,18 +3217,31 @@ function AdminPage() {
       </AdminShell>
 
       {editingProgram && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center modal-overlay px-4">
-            <div className="w-full max-w-lg bg-surface border border-border rounded-2xl p-8 relative">
-              <button
-                onClick={closeProgramModal}
-                className="absolute top-4 right-4 text-muted hover:text-fg"
-              >
-                <X size={24} />
-              </button>
+          <div className="fixed inset-0 z-[80] modal-overlay overflow-y-auto">
+            <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div className="w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-hidden flex flex-col bg-surface border border-border rounded-2xl shadow-2xl">
+              <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-border shrink-0">
+                <h3 className="text-xl font-medium text-fg">Edit Program</h3>
+                <button
+                  type="button"
+                  onClick={closeProgramModal}
+                  className="p-2 rounded-lg text-muted hover:text-fg hover:bg-card"
+                  aria-label="Close"
+                >
+                  <X size={20} />
+                </button>
+              </div>
 
-              <h3 className="text-2xl font-medium text-fg mb-6">Edit Program</h3>
-
-              <form onSubmit={handleProgramSubmit} noValidate className="space-y-4">
+              <form onSubmit={handleProgramSubmit} noValidate className="space-y-4 min-h-0 flex-1 overflow-y-auto px-6 py-5">
+                <FormField label="Program logo" error={fieldErrors.logo}>
+                  <ProgramLogoField
+                    logo={programForm.logo}
+                    onChange={(logo) => {
+                      setProgramForm({ ...programForm, logo });
+                      if (fieldErrors.logo) setFieldErrors({ ...fieldErrors, logo: "" });
+                    }}
+                  />
+                </FormField>
                 <FormField error={fieldErrors.title}>
                   <input
                     type="text"
@@ -3076,6 +3303,7 @@ function AdminPage() {
                   {savingProgram ? "Saving..." : "Save Changes"}
                 </button>
               </form>
+            </div>
             </div>
         </div>
       )}

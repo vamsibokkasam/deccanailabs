@@ -48,6 +48,7 @@ export const createProgram = async (req, res, next) => {
         description: description.trim(),
         duration,
         durations,
+        logo: req.body.logo?.trim() || null,
       },
     });
 
@@ -80,6 +81,7 @@ export const updateProgram = async (req, res, next) => {
           durations: durationFields.durations,
         }),
         ...(isActive !== undefined && { isActive }),
+        ...(req.body.logo !== undefined && { logo: req.body.logo?.trim() || null }),
       },
     });
 

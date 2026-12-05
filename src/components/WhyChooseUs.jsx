@@ -11,7 +11,7 @@ const features = [
   {
     title: "Certified Excellence",
     description:
-      "We are MSME, NCS, and ISO certified — committed to quality standards and trusted learning experiences.",
+      "We are MSME, NCS, ISO, and AICTE certified, and Startup India recognised — committed to quality standards and trusted learning experiences.",
     Icon: Award,
   },
   {

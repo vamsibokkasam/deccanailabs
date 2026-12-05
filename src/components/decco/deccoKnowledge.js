@@ -55,14 +55,14 @@ const COMPANY_FACTS = [
     answer: `We offer hands-on internships and courses in ${PROGRAMS}. Each path includes projects, mentor feedback, and certificates on eligible completions. Visit Internships to apply.`,
   },
   {
-    keywords: ["msme", "ncs", "iso", "certified", "certification", "quality"],
+    keywords: ["msme", "ncs", "iso", "aicte", "startup india", "startupindia", "dpiit", "certified", "certification", "quality"],
     answer:
-      "Yes. DECCAN AI LABS Private Limited is MSME, NCS, and ISO certified.",
+      "Yes. DECCAN AI LABS Private Limited is MSME, NCS, ISO, and AICTE certified, and Startup India recognised.",
   },
   {
-    keywords: ["instagram", "linkedin", "social"],
+    keywords: ["instagram", "linkedin", "threads", "twitter", "facebook", "social", "x.com"],
     answer:
-      "Follow us on Instagram @deccanailabs and LinkedIn at linkedin.com/in/deccanailabs.",
+      "Follow us on Instagram @deccanailabs, Threads @deccanailabs, X @DECCANAILABSPVT, Facebook, and LinkedIn at linkedin.com/in/deccanailabs.",
   },
   {
     keywords: ["decco", "mascot", "robot", "assistant", "who are you"],

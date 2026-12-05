@@ -130,8 +130,7 @@ function resolveLogoPath({ key, names }) {
 
 function formatOfferDuration(selectedDuration) {
   const raw = String(selectedDuration || "45 Days").trim() || "45 Days";
-  const fortyFive = raw.match(/^45[\s-]*(day|days)$/i);
-  if (fortyFive) return "45-Day";
+  if (/^45[\s-]*(day|days)$/i.test(raw)) return "45 Days";
   return raw;
 }
 

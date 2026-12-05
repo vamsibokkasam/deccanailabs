@@ -15,6 +15,9 @@ export const ORGANIZATION_PHONE = "+91-98454-28526";
 
 export const ORGANIZATION_SOCIAL_PROFILES = [
   "https://www.instagram.com/deccanailabs/",
+  "https://www.threads.com/@deccanailabs",
+  "https://x.com/DECCANAILABSPVT",
+  "https://www.facebook.com/profile.php?id=61595371225051",
   "https://www.linkedin.com/in/deccanailabs",
 ];
 
